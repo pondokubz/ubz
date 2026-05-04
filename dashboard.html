@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyUBZ - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Chart.js (untuk grafik) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-[#FFF8E8]">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-[#10B981] text-white shadow-lg" x-data="{ open: true }">
+            <div class="p-4 border-b border-white/20">
+                <div class="flex items-center">
+                    <i class="fas fa-mosque text-2xl mr-2"></i>
+                    <h1 class="text-xl font-bold">MyUBZ</h1>
+                </div>
+            </div>
+            <nav class="p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-2 bg-white/20 rounded-md">
+                            <i class="fas fa-tachometer-alt mr-3"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-2 hover:bg-white/10 rounded-md">
+                            <i class="fas fa-users mr-3"></i>
+                            <span>Data Santri</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-2 hover:bg-white/10 rounded-md">
+                            <i class="fas fa-home mr-3"></i>
+                            <span>Asrama</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-2 hover:bg-white/10 rounded-md">
+                            <i class="fas fa-chart-bar mr-3"></i>
+                            <span>Statistik</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center px-4 py-2 hover:bg-white/10 rounded-md">
+                            <i class="fas fa-cog mr-3"></i>
+                            <span>Pengaturan</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="absolute bottom-0 w-full p-4 border-t border-white/20">
+                <a href="/login.html" class="flex items-center px-4 py-2 hover:bg-white/10 rounded-md">
+                    <i class="fas fa-sign-out-alt mr-3"></i>
+                    <span>Keluar</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <!-- Header -->
+            <header class="flex justify-between items-center mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-[#10B981]">Dashboard</h2>
+                    <p class="text-gray-500">Selamat datang, Admin!</p>
+                </div>
+                <div class="flex items-center">
+                    <div class="relative">
+                        <button class="flex items-center">
+                            <i class="fas fa-bell text-gray-500 text-xl mr-2"></i>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">3</span>
+                        </button>
+                    </div>
+                    <div class="ml-4 flex items-center">
+                        <img src="https://via.placeholder.com/40" alt="Profile" class="w-10 h-10 rounded-full mr-2">
+                        <div>
+                            <p class="font-medium">Admin Pondok</p>
+                            <p class="text-sm text-gray-500">admin@ubz.com</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="card p-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-gray-500 text-sm">Total Santri</p>
+                            <p class="text-2xl font-bold text-[#10B981]">1,247</p>
+                        </div>
+                        <div class="bg-[#A7F3D0] p-3 rounded-full">
+                            <i class="fas fa-users text-[#10B981] text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-gray-500 text-sm">Asrama Aktif</p>
+                            <p class="text-2xl font-bold text-[#10B981]">12</p>
+                        </div>
+                        <div class="bg-[#A7F3D0] p-3 rounded-full">
+                            <i class="fas fa-home text-[#10B981] text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-gray-500 text-sm">Kelas</p>
+                            <p class="text-2xl font-bold text-[#10B981]">42</p>
+                        </div>
+                        <div class="bg-[#A7F3D0] p-3 rounded-full">
+                            <i class="fas fa-chalkboard text-[#10B981] text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-6">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-gray-500 text-sm">Admin</p>
+                            <p class="text-2xl font-bold text-[#10B981]">8</p>
+                        </div>
+                        <div class="bg-[#A7F3D0] p-3 rounded-full">
+                            <i class="fas fa-user-shield text-[#10B981] text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Chart 1: Santri per Asrama -->
+                <div class="card p-6">
+                    <h3 class="text-lg font-semibold mb-4">Santri per Asrama</h3>
+                    <canvas id="asramaChart" height="250"></canvas>
+                </div>
+                <!-- Chart 2: Santri per Kelas -->
+                <div class="card p-6">
+                    <h3 class="text-lg font-semibold mb-4">Santri per Kelas</h3>
+                    <canvas id="kelasChart" height="250"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Activity Table -->
+            <div class="card p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold">Aktivitas Terbaru</h3>
+                    <a href="#" class="text-[#10B981] hover:underline text-sm">Lihat Semua</a>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-3 text-gray-500 text-sm">Nama</th>
+                                <th class="text-left py-3 text-gray-500 text-sm">Aksi</th>
+                                <th class="text-left py-3 text-gray-500 text-sm">Waktu</th>
+                                <th class="text-left py-3 text-gray-500 text-sm">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="py-3">Ahmad Santri</td>
+                                <td class="py-3">Mendaftar</td>
+                                <td class="py-3">1 Mei 2026, 10:30</td>
+                                <td class="py-3"><span class="bg-[#A7F3D0] text-[#10B981] px-2 py-1 rounded-full text-xs">Aktif</span></td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-3">Fatima Zahra</td>
+                                <td class="py-3">Update Data</td>
+                                <td class="py-3">1 Mei 2026, 09:15</td>
+                                <td class="py-3"><span class="bg-[#A7F3D0] text-[#10B981] px-2 py-1 rounded-full text-xs">Aktif</span></td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-3">Budi Setiawan</td>
+                                <td class="py-3">Pindah Asrama</td>
+                                <td class="py-3">30 Apr 2026, 14:20</td>
+                                <td class="py-3"><span class="bg-[#FEF3C7] text-[#D97706] px-2 py-1 rounded-full text-xs">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script untuk Chart.js -->
+    <script>
+        // Data dummy untuk chart
+        const asramaData = {
+            labels: ['Asrama A', 'Asrama B', 'Asrama C', 'Asrama D'],
+            datasets: [{
+                label: 'Jumlah Santri',
+                data: [320, 280, 400, 247],
+                backgroundColor: ['#A7F3D0', '#6EE7B7', '#10B981', '#34D399'],
+                borderWidth: 0
+            }]
+        };
+
+        const kelasData = {
+            labels: ['Kelas 1', 'Kelas 2', 'Kelas 3', 'Kelas 4', 'Kelas 5'],
+            datasets: [{
+                label: 'Jumlah Santri',
+                data: [150, 200, 300, 250, 180],
+                backgroundColor: '#10B981',
+                borderColor: '#10B981',
+                borderWidth: 1
+            }]
+        };
+
+        // Inisialisasi chart
+        document.addEventListener('DOMContentLoaded', () => {
+            new Chart(document.getElementById('asramaChart'), {
+                type: 'bar',
+                data: asramaData,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('kelasChart'), {
+                type: 'line',
+                data: kelasData,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
